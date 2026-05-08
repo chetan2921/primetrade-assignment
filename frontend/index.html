@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Primetrade Task API</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="auth-panel">
+        <div class="brand-block">
+          <p class="eyebrow">FastAPI Assignment</p>
+          <h1>Primetrade Task API</h1>
+          <p class="summary">Register, log in, and test protected task APIs from one small UI.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Authentication forms">
+          <button class="tab-button active" id="register-tab" type="button">Register</button>
+          <button class="tab-button" id="login-tab" type="button">Log in</button>
+        </div>
+
+        <form class="auth-form" id="register-form">
+          <label>
+            Full name
+            <input id="register-name" type="text" autocomplete="name" minlength="2" required />
+          </label>
+          <label>
+            Email
+            <input id="register-email" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input id="register-password" type="password" autocomplete="new-password" minlength="8" required />
+          </label>
+          <label>
+            Admin invite code
+            <input id="register-admin-code" type="text" autocomplete="off" />
+          </label>
+          <button type="submit">Create account</button>
+        </form>
+
+        <form class="auth-form hidden" id="login-form">
+          <label>
+            Email
+            <input id="login-email" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input id="login-password" type="password" autocomplete="current-password" minlength="8" required />
+          </label>
+          <button type="submit">Log in</button>
+        </form>
+      </section>
+
+      <section class="dashboard">
+        <div class="status-bar">
+          <div>
+            <p class="eyebrow">Session</p>
+            <h2 id="session-title">Not logged in</h2>
+          </div>
+          <button class="ghost-button" id="logout-button" type="button" disabled>Log out</button>
+        </div>
+
+        <div class="message hidden" id="message"></div>
+
+        <div class="task-layout">
+          <form class="task-form" id="task-form">
+            <input id="task-id" type="hidden" />
+            <label>
+              Task title
+              <input id="task-title" type="text" maxlength="120" required />
+            </label>
+            <label>
+              Description
+              <textarea id="task-description" rows="4" maxlength="2000"></textarea>
+            </label>
+            <label>
+              Status
+              <select id="task-status">
+                <option value="todo">Todo</option>
+                <option value="in_progress">In progress</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+            <div class="form-actions">
+              <button id="task-submit-button" type="submit" disabled>Create task</button>
+              <button class="ghost-button" id="cancel-edit-button" type="button" disabled>Cancel</button>
+            </div>
+          </form>
+
+          <div class="task-list-panel">
+            <div class="list-header">
+              <h2>Tasks</h2>
+              <button class="ghost-button" id="refresh-button" type="button" disabled>Refresh</button>
+            </div>
+            <div class="empty-state" id="empty-state">Log in to view tasks.</div>
+            <div class="task-list" id="task-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
